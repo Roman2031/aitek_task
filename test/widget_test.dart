@@ -20,7 +20,7 @@ void main() {
   final prefs = await SharedPreferences.getInstance();
   final token = prefs.getString('token');
   final login = prefs.getString('login');
-  runApp(MyApp(initialRoute: token != null && login != null ? HomeScreen(login: login!, token: token) : const LoginScreen()));
+  runApp(MyApp());
 
     // Verify that our counter starts at 0.
     expect(find.text('0'), findsOneWidget);

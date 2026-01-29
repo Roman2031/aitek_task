@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:connectivity_plus/connectivity_plus.dart';
-import 'package:shared_preferences/shared_preferences.dart';
-// Note: Ensure these imports match your actual file structure
-import 'package:peanut/home_screen.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:peanut/services/api_client.dart';
+import 'package:peanut/blocs/auth/auth_bloc.dart';
+import 'package:peanut/blocs/auth/auth_event.dart';
 
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
@@ -40,17 +40,12 @@ class _LoginScreenState extends State<LoginScreen> {
       );
 
       if (data is Map && data['result'] == true && data['token'] != null) {
-        final prefs = await SharedPreferences.getInstance();
-        await prefs.setString('token', data['token'].toString());
-        await prefs.setString('login', _loginController.text);
-        if (mounted) {
-          Navigator.pushReplacement(
-            context,
-            MaterialPageRoute(
-              builder: (context) => HomeScreen(login: _loginController.text, token: data['token'].toString()),
-            ),
-          );
-        }
+        // Notify AuthBloc of successful login; it will persist credentials and update app state.
+        if (!mounted) return;
+        final token = data['token'].toString();
+        final login = _loginController.text;
+        // Dispatch login event to AuthBloc
+        context.read<AuthBloc>().add(LoggedIn(login, token));
       } else {
         setState(() { _errorMessage = 'Invalid credentials.'; _isLoading = false; });
       }

@@ -1,9 +1,10 @@
 // lib/widgets/profile_tab.dart
 import 'package:flutter/material.dart';
-import 'package:http/http.dart' as http;
-import 'dart:convert';
 import 'package:connectivity_plus/connectivity_plus.dart';
+import 'package:peanut/services/api_client.dart';
 import 'package:peanut/models/acount_model.dart';
+import 'package:peanut/widgets/network_error.dart';
+import 'package:peanut/services/local_storage.dart';
 
 class ProfileTab extends StatefulWidget {
   final String login;
@@ -16,7 +17,6 @@ class ProfileTab extends StatefulWidget {
 }
 
 class _ProfileTabState extends State<ProfileTab> {
-  Map<String, dynamic> _accountInfo = {};
   String _phoneLastFour = '';
   String _errorMessage = '';
   bool _isLoading = true;
@@ -29,8 +29,13 @@ class _ProfileTabState extends State<ProfileTab> {
   }
 
   Future<void> _fetchProfile() async {
+    setState(() {
+      _isLoading = true;
+    });
+
     final connectivityResult = await Connectivity().checkConnectivity();
     if (connectivityResult == ConnectivityResult.none) {
+      if (!mounted) return;
       setState(() {
         _errorMessage = 'No internet connection.';
         _isLoading = false;
@@ -39,42 +44,66 @@ class _ProfileTabState extends State<ProfileTab> {
     }
 
     try {
-      // GetAccountInformation
-      final infoResponse = await http.post(
-        Uri.parse('https://peanut.ifxdb.com/api/ClientCabinetBasic/GetAccountInformation'),
-        headers: {'Content-Type': 'application/json'},
-        body: jsonEncode({'login': int.parse(widget.login), 'token': widget.token}),
-      );
-      print('GetAccountInformation response status: ${infoResponse.statusCode}');
-
-      if (infoResponse.statusCode == 200) {
-        _accountInfo = jsonDecode(infoResponse.body);
-        print('Account Info: $_accountInfo');
-        _account = AccountModel.fromJson(_accountInfo);
-        print('Parsed Account Model: ${_account!.name}, ${_account!.name}');
-      } else {
-        _errorMessage = 'Failed to fetch account info.';
+      final loginNum = int.tryParse(widget.login);
+      if (loginNum == null) {
+        if (!mounted) return;
+        setState(() {
+          _errorMessage = 'Invalid login format.';
+          _isLoading = false;
+        });
+        return;
       }
 
-      // GetLastFourNumbersPhone
-      final phoneResponse = await http.post(
-        Uri.parse('https://peanut.ifxdb.com/api/ClientCabinetBasic/GetLastFourNumbersPhone'),
-        headers: {'Content-Type': 'application/json'},
-        body: jsonEncode({'login': widget.login, 'token': widget.token}),
-      );
+      final accountData = await ApiClient.getAccountInformation(loginNum, widget.token);
+      _account = AccountModel.fromJson(accountData);
+      // cache account
+      await LocalStorage.storeAccountForLogin(widget.login, _account);
 
-      if (phoneResponse.statusCode == 200) {
-        _phoneLastFour = jsonDecode(phoneResponse.body)['phone'] ?? ''; // Assume key
+      final phone = await ApiClient.getLastFourNumbersPhone(widget.login, widget.token);
+      if (phone is Map && phone.containsKey('phoneLastFour')) {
+        _phoneLastFour = phone['phoneLastFour']?.toString() ?? '';
       } else {
-        _errorMessage += '\nFailed to fetch phone number.';
+        _phoneLastFour = '';
       }
 
+      if (!mounted) return;
       setState(() {
         _isLoading = false;
       });
-    } catch (e) {
+    } on ApiException catch (e) {
+      // try cached account
+      final cached = LocalStorage.fetchAccountForLogin(widget.login);
+      if (cached != null) {
+        _account = cached is AccountModel ? cached : AccountModel.fromJson(Map<String, dynamic>.from(cached));
+        if (!mounted) return;
+        setState(() {
+          _errorMessage = 'Showing cached account data. ${e.message}';
+          _isLoading = false;
+        });
+        return;
+      }
+
+      if (!mounted) return;
       setState(() {
-        _errorMessage = 'An error occurred: $e';
+        _errorMessage = e.message;
+        _isLoading = false;
+      });
+    } catch (e) {
+      // try cached account
+      final cached = LocalStorage.fetchAccountForLogin(widget.login);
+      if (cached != null) {
+        _account = cached is AccountModel ? cached : AccountModel.fromJson(Map<String, dynamic>.from(cached));
+        if (!mounted) return;
+        setState(() {
+          _errorMessage = 'Showing cached account data.';
+          _isLoading = false;
+        });
+        return;
+      }
+
+      if (!mounted) return;
+      setState(() {
+        _errorMessage = 'An unexpected error occurred.';
         _isLoading = false;
       });
     }
@@ -85,13 +114,49 @@ class _ProfileTabState extends State<ProfileTab> {
     if (_isLoading) {
       return const Center(child: CircularProgressIndicator());
     }
-    return ListView(
-      padding: const EdgeInsets.all(16.0),
-      children: [
-        Text('Account Information:', style: Theme.of(context).textTheme.titleLarge),
-        ..._accountInfo.entries.map((e) => ListTile(title: Text('${e.key}: ${e.value}'))),
-        ListTile(title: Text('Phone Last Four: $_phoneLastFour')),
-      ],
+
+    if (_errorMessage.isNotEmpty) {
+      return NetworkError(
+        message: _errorMessage,
+        onRetry: _fetchProfile,
+      );
+    }
+
+    if (_account == null) {
+      return Center(
+        child: Text(
+          'No account information available.',
+          style: Theme.of(context).textTheme.bodyMedium,
+        ),
+      );
+    }
+
+    return RefreshIndicator(
+      onRefresh: _fetchProfile,
+      child: ListView(
+        padding: const EdgeInsets.all(16.0),
+        children: [
+          Text('Account Information:', style: Theme.of(context).textTheme.titleLarge),
+          ListTile(title: Text('Name: ${_account!.name ?? '-'}')),
+          ListTile(title: Text('Balance: ${_account!.balance ?? '-'}')),
+          ListTile(title: Text('Address: ${_account!.address ?? '-'}')),
+          ListTile(title: Text('Country: ${_account!.country ?? '-'}')),
+          ListTile(title: Text('City: ${_account!.city ?? '-'}')),
+          ListTile(title: Text('Currency: ${_account!.currency ?? '-'}')),
+          ListTile(title: Text('Current Trades Count: ${_account!.currentTradesCount ?? 0}')),
+          ListTile(title: Text('Current Trades Volume: ${_account!.currentTradesVolume ?? 0}')),
+          ListTile(title: Text('Equity: ${_account!.equity ?? '-'}')),
+          ListTile(title: Text('Free Margin: ${_account!.freeMargin ?? '-'}')),
+          ListTile(title: Text('Has Open Trades: ${_account!.isAnyOpenTrades ?? false}')),
+          ListTile(title: Text('Swap Free: ${_account!.isSwapFree ?? false}')),
+          ListTile(title: Text('Leverage: ${_account!.leverage ?? '-'}')),
+          ListTile(title: Text('Total Trades Count: ${_account!.totalTradesCount ?? 0}')),
+          ListTile(title: Text('Type: ${_account!.type ?? '-'}')),
+          ListTile(title: Text('Verification Level: ${_account!.verificationLevel ?? '-'}')),
+          ListTile(title: Text('Zip Code: ${_account!.zipCode ?? '-'}')),
+          ListTile(title: Text('Phone Last Four: ${_phoneLastFour.isNotEmpty ? _phoneLastFour : '-'}')),
+        ],
+      ),
     );
   }
 }

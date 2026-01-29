@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:convert';
 
 import 'package:http/http.dart' as http;
+import 'package:peanut/services/env.dart';
 
 class ApiException implements Exception {
   final int? statusCode;
@@ -14,7 +15,7 @@ class ApiException implements Exception {
 }
 
 class ApiClient {
-  static const Duration _defaultTimeout = Duration(seconds: 10);
+  static Duration get _defaultTimeout => Env.timeout();
 
   static Future<dynamic> postJson(String url, Map<String, dynamic> body,
       {Duration? timeout}) async {
@@ -26,7 +27,7 @@ class ApiClient {
       if (response.statusCode != 200) {
         throw ApiException('HTTP ${response.statusCode}', statusCode: response.statusCode);
       }
-
+      
       final decoded = jsonDecode(response.body);
       return decoded;
     } on TimeoutException {
@@ -38,7 +39,7 @@ class ApiClient {
   
 
   static Future<List<Map<String, dynamic>>> getOpenTrades(String login, String token) async {
-    final url = 'https://peanut.ifxdb.com/api/ClientCabinetBasic/GetOpenTrades';
+    final url = '${Env.apiBaseUrl()}/api/ClientCabinetBasic/GetOpenTrades';
     final body = {'login': login, 'token': token};
     final data = await postJson(url, body);
 
@@ -50,5 +51,21 @@ class ApiClient {
     }
 
     throw ApiException('Unexpected trades response format');
+  }
+
+  static Future<Map<String, dynamic>> getAccountInformation(int login, String token) async {
+    final url = '${Env.apiBaseUrl()}/api/ClientCabinetBasic/GetAccountInformation';
+    final body = {'login': login, 'token': token};
+    final data = await postJson(url, body);
+    if (data is Map<String, dynamic>) return data;
+    throw ApiException('Unexpected account information format');
+  }
+
+  static Future<Map<String, dynamic>> getLastFourNumbersPhone(String login, String token) async {
+    final url = '${Env.apiBaseUrl()}/api/ClientCabinetBasic/GetLastFourNumbersPhone';
+    final body = {'login': login, 'token': token};
+    final data = await postJson(url, body);
+    if (data is Map<String, dynamic>) return data;
+    throw ApiException('Unexpected phone response format');
   }
 }
