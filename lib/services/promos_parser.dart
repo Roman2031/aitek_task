@@ -1,5 +1,5 @@
 import 'package:xml/xml.dart';
-import 'package:peanut/models/promo_model.dart';
+import 'package:aitek/models/promo_model.dart';
 
 class PromosParser {
   static List<Promo> parseFromXmlString(String xmlString) {

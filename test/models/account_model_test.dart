@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:peanut/models/acount_model.dart';
+import 'package:aitek/models/acount_model.dart';
 
 void main() {
   group('AccountModel Parsing', () {

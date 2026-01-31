@@ -1,4 +1,4 @@
-import 'package:peanut/services/api_client.dart';
+import 'package:aitek/services/api_client.dart';
 import 'package:hive/hive.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 

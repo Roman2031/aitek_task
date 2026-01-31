@@ -1,5 +1,5 @@
 import 'package:equatable/equatable.dart';
-import 'package:peanut/models/promo_model.dart';
+import 'package:aitek/models/promo_model.dart';
 
 abstract class PromoState extends Equatable {
   const PromoState();

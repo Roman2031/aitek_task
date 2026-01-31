@@ -1,8 +1,8 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:peanut/blocs/profile/profile_event.dart';
-import 'package:peanut/blocs/profile/profile_state.dart';
-import 'package:peanut/repositories/profile_repository.dart';
-import 'package:peanut/services/api_client.dart';
+import 'package:aitek/blocs/profile/profile_event.dart';
+import 'package:aitek/blocs/profile/profile_state.dart';
+import 'package:aitek/repositories/profile_repository.dart';
+import 'package:aitek/services/api_client.dart';
 
 class ProfileBloc extends Bloc<ProfileEvent, ProfileState> {
   final ProfileRepository profileRepository;

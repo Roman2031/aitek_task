@@ -1,27 +1,23 @@
-// lib/main.dart
 import 'dart:async';
-
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:hive_flutter/hive_flutter.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'package:peanut/blocs/auth/auth_bloc.dart';
-import 'package:peanut/blocs/auth/auth_event.dart';
-import 'package:peanut/blocs/auth/auth_state.dart';
-import 'package:peanut/blocs/profile/profile_bloc.dart';
-import 'package:peanut/blocs/promos/promo_bloc.dart';
-import 'package:peanut/blocs/trades/trade_bloc.dart';
-import 'package:peanut/models/acount_model.dart';
-import 'package:peanut/models/promo_model.dart';
-import 'package:peanut/presentation/screen/home_screen.dart';
-import 'package:peanut/presentation/screen/login_screen.dart';
-import 'package:peanut/presentation/widgets/network_error.dart';
-import 'package:peanut/repositories/auth_repository.dart';
-import 'package:peanut/repositories/profile_repository.dart';
-import 'package:peanut/repositories/promo_repository.dart';
-import 'package:peanut/repositories/trade_repository.dart';
-import 'package:peanut/services/api_client.dart';
+import 'package:aitek/blocs/auth/auth_bloc.dart';
+import 'package:aitek/blocs/auth/auth_event.dart';
+import 'package:aitek/blocs/auth/auth_state.dart';
+import 'package:aitek/blocs/profile/profile_bloc.dart';
+import 'package:aitek/blocs/trades/trade_bloc.dart';
+import 'package:aitek/models/acount_model.dart';
+import 'package:aitek/models/promo_model.dart';
+import 'package:aitek/presentation/screen/home_screen.dart';
+import 'package:aitek/presentation/screen/login_screen.dart';
+import 'package:aitek/presentation/widgets/network_error.dart';
+import 'package:aitek/repositories/auth_repository.dart';
+import 'package:aitek/repositories/profile_repository.dart';
+import 'package:aitek/repositories/trade_repository.dart';
+import 'package:aitek/services/api_client.dart';
 import 'package:internet_connection_checker_plus/internet_connection_checker_plus.dart';
 
 void main() async {
@@ -133,7 +129,7 @@ class _MyAppState extends State<MyApp> {
         ],
         child: MaterialApp(
           debugShowCheckedModeBanner: false,
-          title: 'Peanut',
+          title: 'aitek',
           theme: ThemeData(
             useMaterial3: true,
             colorScheme: ColorScheme.fromSeed(

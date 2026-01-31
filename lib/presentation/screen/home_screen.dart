@@ -1,11 +1,11 @@
 // lib/screens/home_screen.dart
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:peanut/blocs/auth/auth_bloc.dart';
-import 'package:peanut/blocs/auth/auth_event.dart';
-import 'package:peanut/presentation/screen/profile_tab.dart';
-import 'package:peanut/presentation/screen/promos_tab.dart';
-import 'package:peanut/presentation/screen/trades_tab.dart';
+import 'package:aitek/blocs/auth/auth_bloc.dart';
+import 'package:aitek/blocs/auth/auth_event.dart';
+import 'package:aitek/presentation/screen/profile_tab.dart';
+import 'package:aitek/presentation/screen/promos_tab.dart';
+import 'package:aitek/presentation/screen/trades_tab.dart';
 
 class HomeScreen extends StatefulWidget {
   final String login;

@@ -1,5 +1,5 @@
 import 'package:equatable/equatable.dart';
-import 'package:peanut/models/acount_model.dart';
+import 'package:aitek/models/acount_model.dart';
 
 abstract class ProfileState extends Equatable {
   const ProfileState();

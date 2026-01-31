@@ -2,8 +2,8 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:hive/hive.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
-import 'package:peanut/repositories/auth_repository.dart';
-import 'package:peanut/services/api_client.dart';
+import 'package:aitek/repositories/auth_repository.dart';
+import 'package:aitek/services/api_client.dart';
 
 class MockApiClient extends Mock implements ApiClient {}
 class MockBox extends Mock implements Box {}

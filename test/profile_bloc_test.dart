@@ -1,12 +1,12 @@
 import 'package:bloc_test/bloc_test.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
-import 'package:peanut/blocs/profile/profile_bloc.dart';
-import 'package:peanut/blocs/profile/profile_event.dart';
-import 'package:peanut/blocs/profile/profile_state.dart';
-import 'package:peanut/models/acount_model.dart';
-import 'package:peanut/repositories/profile_repository.dart';
-import 'package:peanut/services/api_client.dart';
+import 'package:aitek/blocs/profile/profile_bloc.dart';
+import 'package:aitek/blocs/profile/profile_event.dart';
+import 'package:aitek/blocs/profile/profile_state.dart';
+import 'package:aitek/models/acount_model.dart';
+import 'package:aitek/repositories/profile_repository.dart';
+import 'package:aitek/services/api_client.dart';
 
 class MockProfileRepository extends Mock implements ProfileRepository {}
 class FakeAccountModel extends Fake implements AccountModel {}

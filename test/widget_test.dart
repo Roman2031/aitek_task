@@ -3,20 +3,20 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:bloc_test/bloc_test.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:peanut/blocs/auth/auth_bloc.dart';
-import 'package:peanut/blocs/auth/auth_event.dart';
-import 'package:peanut/blocs/auth/auth_state.dart';
-import 'package:peanut/blocs/profile/profile_bloc.dart';
-import 'package:peanut/blocs/profile/profile_event.dart';
-import 'package:peanut/blocs/profile/profile_state.dart';
-import 'package:peanut/blocs/trades/trade_bloc.dart';
-import 'package:peanut/blocs/trades/trade_event.dart';
-import 'package:peanut/blocs/trades/trade_state.dart';
-import 'package:peanut/blocs/promos/promo_bloc.dart';
-import 'package:peanut/blocs/promos/promo_event.dart';
-import 'package:peanut/blocs/promos/promo_state.dart';
-import 'package:peanut/presentation/screen/login_screen.dart';
-import 'package:peanut/presentation/screen/home_screen.dart';
+import 'package:aitek/blocs/auth/auth_bloc.dart';
+import 'package:aitek/blocs/auth/auth_event.dart';
+import 'package:aitek/blocs/auth/auth_state.dart';
+import 'package:aitek/blocs/profile/profile_bloc.dart';
+import 'package:aitek/blocs/profile/profile_event.dart';
+import 'package:aitek/blocs/profile/profile_state.dart';
+import 'package:aitek/blocs/trades/trade_bloc.dart';
+import 'package:aitek/blocs/trades/trade_event.dart';
+import 'package:aitek/blocs/trades/trade_state.dart';
+import 'package:aitek/blocs/promos/promo_bloc.dart';
+import 'package:aitek/blocs/promos/promo_event.dart';
+import 'package:aitek/blocs/promos/promo_state.dart';
+import 'package:aitek/presentation/screen/login_screen.dart';
+import 'package:aitek/presentation/screen/home_screen.dart';
 
 // Mocks
 class MockAuthBloc extends MockBloc<AuthEvent, AuthState> implements AuthBloc {}

@@ -1,8 +1,8 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:peanut/repositories/trade_repository.dart';
-import 'package:peanut/blocs/trades/trade_event.dart';
-import 'package:peanut/blocs/trades/trade_state.dart';
-import 'package:peanut/services/api_client.dart';
+import 'package:aitek/repositories/trade_repository.dart';
+import 'package:aitek/blocs/trades/trade_event.dart';
+import 'package:aitek/blocs/trades/trade_state.dart';
+import 'package:aitek/services/api_client.dart';
 
 class TradeBloc extends Bloc<TradeEvent, TradeState> {
   final TradeRepository tradeRepository;

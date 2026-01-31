@@ -1,9 +1,9 @@
 // lib/widgets/promos_tab.dart
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:peanut/blocs/promos/promo_bloc.dart';
-import 'package:peanut/blocs/promos/promo_event.dart';
-import 'package:peanut/blocs/promos/promo_state.dart';
+import 'package:aitek/blocs/promos/promo_bloc.dart';
+import 'package:aitek/blocs/promos/promo_event.dart';
+import 'package:aitek/blocs/promos/promo_state.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 class PromosTab extends StatefulWidget {

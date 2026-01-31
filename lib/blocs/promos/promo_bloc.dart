@@ -1,8 +1,8 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:peanut/blocs/promos/promo_event.dart';
-import 'package:peanut/blocs/promos/promo_state.dart';
-import 'package:peanut/repositories/promo_repository.dart';
-import 'package:peanut/services/api_client.dart';
+import 'package:aitek/blocs/promos/promo_event.dart';
+import 'package:aitek/blocs/promos/promo_state.dart';
+import 'package:aitek/repositories/promo_repository.dart';
+import 'package:aitek/services/api_client.dart';
 
 class PromoBloc extends Bloc<PromoEvent, PromoState> {
   final PromoRepository promoRepository;

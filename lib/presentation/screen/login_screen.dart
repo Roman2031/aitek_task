@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:peanut/blocs/auth/auth_bloc.dart';
-import 'package:peanut/blocs/auth/auth_event.dart';
-import 'package:peanut/blocs/auth/auth_state.dart';
+import 'package:aitek/blocs/auth/auth_bloc.dart';
+import 'package:aitek/blocs/auth/auth_event.dart';
+import 'package:aitek/blocs/auth/auth_state.dart';
 
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
@@ -53,7 +53,7 @@ class _LoginScreenState extends State<LoginScreen> {
                 Icon(Icons.account_balance_wallet, size: 80, color: colorScheme.onPrimary),
                 const SizedBox(height: 16),
                 Text(
-                  "Peanut",
+                  "Aitek",
                   style: theme.textTheme.headlineMedium?.copyWith(
                     color: colorScheme.onPrimary,
                     fontWeight: FontWeight.bold,

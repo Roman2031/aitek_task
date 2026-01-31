@@ -1,10 +1,10 @@
 // lib/widgets/trades_tab.dart
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:peanut/blocs/trades/trade_bloc.dart';
-import 'package:peanut/blocs/trades/trade_event.dart';
-import 'package:peanut/blocs/trades/trade_state.dart';
-import 'package:peanut/presentation/widgets/network_error.dart';
+import 'package:aitek/blocs/trades/trade_bloc.dart';
+import 'package:aitek/blocs/trades/trade_event.dart';
+import 'package:aitek/blocs/trades/trade_state.dart';
+import 'package:aitek/presentation/widgets/network_error.dart';
 
 class TradesTab extends StatefulWidget {
   final String login;

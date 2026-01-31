@@ -1,8 +1,8 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:peanut/repositories/auth_repository.dart';
-import 'package:peanut/blocs/auth/auth_event.dart';
-import 'package:peanut/blocs/auth/auth_state.dart';
-import 'package:peanut/services/api_client.dart';
+import 'package:aitek/repositories/auth_repository.dart';
+import 'package:aitek/blocs/auth/auth_event.dart';
+import 'package:aitek/blocs/auth/auth_state.dart';
+import 'package:aitek/services/api_client.dart';
 
 class AuthBloc extends Bloc<AuthEvent, AuthState> {
   final AuthRepository authRepository;

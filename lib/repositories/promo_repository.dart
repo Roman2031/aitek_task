@@ -1,7 +1,7 @@
 import 'package:http/http.dart' as http;
-import 'package:peanut/models/promo_model.dart';
-import 'package:peanut/services/api_client.dart';
-import 'package:peanut/services/promos_parser.dart';
+import 'package:aitek/models/promo_model.dart';
+import 'package:aitek/services/api_client.dart';
+import 'package:aitek/services/promos_parser.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:hive/hive.dart';
 

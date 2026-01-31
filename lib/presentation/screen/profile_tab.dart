@@ -1,9 +1,9 @@
 // lib/widgets/profile_tab.dart
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:peanut/blocs/profile/profile_bloc.dart';
-import 'package:peanut/blocs/profile/profile_event.dart';
-import 'package:peanut/blocs/profile/profile_state.dart';
+import 'package:aitek/blocs/profile/profile_bloc.dart';
+import 'package:aitek/blocs/profile/profile_event.dart';
+import 'package:aitek/blocs/profile/profile_state.dart';
 
 class ProfileTab extends StatefulWidget {
   final String login;
