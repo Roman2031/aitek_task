@@ -1,54 +1,59 @@
 import 'dart:async';
 import 'dart:convert';
-
 import 'package:http/http.dart' as http;
+import 'package:flutter_dotenv/flutter_dotenv.dart';
 
 class ApiException implements Exception {
   final int? statusCode;
-  final String message;
+  final String? message;
 
   ApiException(this.message, {this.statusCode});
 
   @override
-  String toString() => 'ApiException(statusCode: $statusCode, message: $message)';
+  String toString() =>
+      'ApiException(statusCode: $statusCode, message: $message)';
 }
 
 class ApiClient {
   static const Duration _defaultTimeout = Duration(seconds: 10);
+  final http.Client _client;
+  String baseUrl = '';
 
-  static Future<dynamic> postJson(String url, Map<String, dynamic> body,
-      {Duration? timeout}) async {
+  ApiClient({http.Client? client})
+    : _client = client ?? http.Client(),
+      baseUrl = dotenv.env['BASE_URL'] ?? '';
+
+  Future<dynamic> postJson(
+    String endpoint,
+    Map<String, dynamic> body, {
+    Duration? timeout,
+  }) async {
+    final url = '$baseUrl$endpoint';
+
     try {
-      final response = await http
-          .post(Uri.parse(url), headers: {'Content-Type': 'application/json'}, body: jsonEncode(body))
+      final response = await _client
+          .post(
+            Uri.parse(url),
+            headers: {'Content-Type': 'application/json'},
+            body: jsonEncode(body),
+          )
           .timeout(timeout ?? _defaultTimeout);
 
       if (response.statusCode != 200) {
-        throw ApiException('HTTP ${response.statusCode}', statusCode: response.statusCode);
+        throw ApiException(
+          'HTTP ${response.statusCode}',
+          statusCode: response.statusCode,
+        );
       }
-
-      final decoded = jsonDecode(response.body);
+      dynamic decoded;
+      decoded = endpoint == '/GetLastFourNumbersPhone'
+          ? response.body
+          : jsonDecode(response.body);
       return decoded;
     } on TimeoutException {
       throw ApiException('Request timed out');
     } on http.ClientException {
       throw ApiException('Network error');
     }
-  }
-  
-
-  static Future<List<Map<String, dynamic>>> getOpenTrades(String login, String token) async {
-    final url = 'https://peanut.ifxdb.com/api/ClientCabinetBasic/GetOpenTrades';
-    final body = {'login': login, 'token': token};
-    final data = await postJson(url, body);
-
-    if (data is Map && data['trades'] is List) {
-      return List<Map<String, dynamic>>.from(data['trades']);
-    }
-    if (data is List) {
-      return List<Map<String, dynamic>>.from(data);
-    }
-
-    throw ApiException('Unexpected trades response format');
   }
 }
